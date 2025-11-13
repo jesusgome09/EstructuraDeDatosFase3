@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPS Salvando Vidas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+  {% include 'acerca_de.html' %}    
+  
+  <div class="login-wrapper">
+    <div class="login-card">
+      <h1>EPS <span>Salvando Vidas</span></h1>
+      <p class="subtitle">Sistema de Control de Usuarios</p>
+
+      {% if isError %}
+      <p class="error">⚠️ Contraseña incorrecta. Intenta nuevamente.</p>
+      {% endif %}
+
+      <form action="/login" method="post" class="login-form">
+        <label for="password">Contraseña</label>
+        <input type="password" name="password" id="password" placeholder="Ingresa tu clave (unad)" required>
+
+        <button type="submit">Iniciar Sesión</button>
+      </form>
+
+      <footer>
+        <p>Desarrollado por <strong>Jesús Gómez</strong></p>
+        <p class="course">Curso: Estructura de Datos – UNAD</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

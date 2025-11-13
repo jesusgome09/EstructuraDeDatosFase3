@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Registro</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+  </head>
+  <body>
+
+    <!-- Es como usas una plantilla, este lo que hace es traer algo como un componente -->
+    {% include 'acerca_de.html' %}
+
+    <div class="container">
+      <h1>Salvando Vidas</h1>
+      <h2>Registro de usuarios</h2>
+
+      <form action="/registrar" method="post">
+  <label>Tipo de Documento</label>
+  <select name="tipo_doc" required>
+    <option value="CC">CC</option>
+    <option value="CE">CE</option>
+    <option value="NUIP">NUIP</option>
+    <option value="PAS">PAS</option>
+  </select>
+
+  <label>Número de Documento</label>
+  <input type="number" name="doc" required>
+
+  <label>Nombre Completo</label>
+  <input type="text" name="nombre" required>
+
+  <label>Edad</label>
+  <input type="number" name="edad" required>
+
+  <label>Estrato</label>
+  <select name="estrato" required>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+  </select>
+
+  <fieldset>
+    <legend>Atención Requerida</legend>
+    <label><input type="radio" name="atencion" value="medicina" required> Medicina general</label>
+    <label><input type="radio" name="atencion" value="laboratorio"> Examen laboratorio</label>
+  </fieldset>
+
+  <label>Fecha</label>
+  <input type="date" name="fecha" required>
+
+  <label>Estructura de Datos</label>
+  <select name="estructura" required>
+    <option value="pila">Pila</option>
+    <option value="cola">Cola</option>
+    <option value="lista">Lista</option>
+  </select>
+
+  <button type="reset" id="btnLimpiar">Limpiar</button>
+  
+  
+  <button type="submit">Registrar</button>
+</form>
+
+<h3>Pila - Total Copagos: ${{ total_pila }}</h3>
+<table>
+  <tr><th>Doc</th><th>Nombre</th><th>Edad</th><th>Copago</th></tr>
+  {% for u in pila %}
+  <tr><td>{{u.doc}}</td><td>{{u.nombre}}</td><td>{{u.edad}}</td><td>${{u.copago}}</td></tr>
+  {% endfor %}
+</table>
+<a href="/eliminar/pila">Eliminar último (pop)</a>
+
+<h3>Cola - Cantidad: {{ total_cola }}</h3>
+<table>
+  <tr><th>Doc</th><th>Nombre</th><th>Edad</th><th>Copago</th></tr>
+  {% for u in cola %}
+  <tr><td>{{u.doc}}</td><td>{{u.nombre}}</td><td>{{u.edad}}</td><td>${{u.copago}}</td></tr>
+  {% endfor %}
+</table>
+<a href="/eliminar/cola">Eliminar primero (dequeue)</a>
+
+<h3>Lista - Promedio Edad: {{ promedio_lista }}</h3>
+<table>
+  <tr><th>Doc</th><th>Nombre</th><th>Edad</th><th>Copago</th></tr>
+  {% for u in lista %}
+  <tr><td>{{u.doc}}</td><td>{{u.nombre}}</td><td>{{u.edad}}</td><td>${{u.copago}}</td></tr>
+  {% endfor %}
+</table>
+<a href="/eliminar/lista">Eliminar último</a>
+
+    <script>
+      document.getElementById("tecnica").addEventListener("input", function() {
+        let tecnica = this.value;
+        if(tecnica){
+          fetch(`/valor/${tecnica}`)
+            .then(res => res.json())
+            .then(data => {
+              document.getElementById("valorClase").value = data.valor > 0 ? "$ " + data.valor : "No válido";
+            });
+        }
+      });
+    </script>
+  </body>
+</html>

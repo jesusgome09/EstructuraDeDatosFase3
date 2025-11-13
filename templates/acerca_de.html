@@ -1,0 +1,27 @@
+<nav class="navbar" id="btnAcercaDe">
+    <p>Acerca de</p>
+</nav>
+
+<div id="modalAcercaDe" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Acerca de</h2>
+    <p><strong>EPS Salvando Vidas</strong></p>
+    <p>Desarrollo de Aplicación - <strong>Python Flask</strong></p>
+    <p>Estudiante: <strong>Jesús Elia Gómez Cogollo</strong></p>
+    <p>Grupo: <strong>8</strong></p>
+    <button id="btnCerrar">Aceptar</button>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById("modalAcercaDe");
+  const btn = document.getElementById("btnAcercaDe");
+  const closeBtn = document.querySelector(".close");
+  const btnCerrar = document.getElementById("btnCerrar");
+
+  btn.onclick = () => modal.style.display = "flex";
+  closeBtn.onclick = () => modal.style.display = "none";
+  btnCerrar.onclick = () => modal.style.display = "none";
+  window.onclick = (e) => { if (e.target === modal) modal.style.display = "none"; };
+</script>
