@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Árbol Binario – UNAD</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/arbol.css') }}">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+  <div class="card">
+
+    <h1>Árbol <span>Binario de Búsqueda</span></h1>
+    <p class="subtitle">Interfaz principal – Fase 4</p>
+
+    {% if error %}
+      <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <div class="controls">
+
+      <form action="/arbol/agregar" method="POST">
+        <input type="text" name="valor" placeholder="Valor entero" required>
+        <button type="submit">Agregar</button>
+      </form>
+
+      <form action="/arbol/buscar" method="POST">
+        <input type="text" name="valor" placeholder="Buscar nodo" required>
+        <button type="submit">Buscar</button>
+      </form>
+
+      <a class="btn" href="/arbol/limpiar">Limpiar</a>
+      <a class="btn" href="/home">Salir</a>
+
+    </div>
+
+    <h2>Árbol</h2>
+    <canvas id="canvas" width="900" height="350"></canvas>
+
+    <h2>Recorridos</h2>
+    <p><strong>Preorden:</strong> {{ preorden }}</p>
+    <p><strong>Inorden:</strong> {{ inorden }}</p>
+    <p><strong>Posorden:</strong> {{ posorden }}</p>
+
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/arbol.js') }}"></script>
+<script>
+  window.addEventListener("load", drawTreeFromServer());
+</script>
+
+</body>
+</html>

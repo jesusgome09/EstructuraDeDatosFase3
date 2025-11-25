@@ -1,0 +1,61 @@
+.page-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.card {
+  width: 1000px;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.controls form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controls input {
+  padding: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #b2dfdb;
+  background: #f5fffd;
+}
+
+button, .btn {
+  background: #009688;
+  color: white !important;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover, .btn:hover {
+  background: #00796b;
+}
+
+canvas {
+  background: #fff;
+  display: block;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
